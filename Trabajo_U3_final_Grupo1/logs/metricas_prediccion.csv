@@ -1,0 +1,3 @@
+fecha_utc,archivo,version_modelo,filas,fuera_de_rango,pct_positivos,prob_media,auc,accuracy,recall,precision,segundos
+2026-11-30T18:33:52+00:00,data_inference.csv,1.0.0,77,4,0.5844,0.3735,0.763,0.6364,0.8148,0.4889,0.041
+2026-11-30T18:33:55+00:00,ejemplo_pacientes.csv,1.0.0,3,1,0.6667,0.4678,,,,,0.022

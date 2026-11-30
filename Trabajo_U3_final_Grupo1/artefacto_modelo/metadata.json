@@ -1,0 +1,136 @@
+{
+  "nombre_modelo": "mlp_diabetes",
+  "version": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-30T18:33:50+00:00",
+  "autores": "Grupo 1 — Métodos de Inteligencia Artificial, Universidad Mayor",
+  "tarea": "Clasificación binaria: probabilidad de diabetes (Outcome = 1)",
+  "id_col": "ID",
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target": "Outcome",
+  "preprocesamiento": "StandardScaler ajustado solo en train; sin imputación (la base no tiene nulos)",
+  "arquitectura": {
+    "n_in": 8,
+    "hidden": [
+      8
+    ],
+    "activation": "tanh",
+    "dropout": 0.0,
+    "batchnorm": false
+  },
+  "entrenamiento": {
+    "optimizador": "Adam",
+    "lr": 0.0068,
+    "batch_size": 32,
+    "l2": 0.01,
+    "l1": 0.0,
+    "early_stopping": {
+      "monitor": "val_loss",
+      "paciencia": 20,
+      "min_delta": 0.0001,
+      "epoca_detencion": 50,
+      "mejor_epoca": 30
+    },
+    "semilla": 42,
+    "n_train": 414,
+    "n_val": 138,
+    "n_test": 139
+  },
+  "umbral_decision": 0.29,
+  "criterio_umbral": "Umbral más alto con recall >= 80% en validación",
+  "metricas": {
+    "Train": {
+      "Accuracy": 0.6957,
+      "Precision": 0.5446,
+      "Recall": 0.8,
+      "F1": 0.648,
+      "AUC": 0.7865,
+      "KS": 0.4761
+    },
+    "Validación": {
+      "Accuracy": 0.6667,
+      "Precision": 0.5132,
+      "Recall": 0.8125,
+      "F1": 0.629,
+      "AUC": 0.7931,
+      "KS": 0.4611
+    },
+    "Test": {
+      "Accuracy": 0.6475,
+      "Precision": 0.4928,
+      "Recall": 0.7083,
+      "F1": 0.5812,
+      "AUC": 0.7246,
+      "KS": 0.4018
+    }
+  },
+  "rangos_entrenamiento": {
+    "Pregnancies": {
+      "min": 0.0,
+      "max": 15.0,
+      "media": 7.683574879227053,
+      "std": 4.504920180576186
+    },
+    "Glucose": {
+      "min": 39.6,
+      "max": 186.5,
+      "media": 117.69855072463767,
+      "std": 26.75106022340261
+    },
+    "BloodPressure": {
+      "min": 29.1,
+      "max": 112.4,
+      "media": 69.0,
+      "std": 15.219926087897582
+    },
+    "SkinThickness": {
+      "min": -5.8,
+      "max": 47.8,
+      "media": 20.270531400966185,
+      "std": 10.37449849811495
+    },
+    "Insulin": {
+      "min": -192.6,
+      "max": 402.3,
+      "media": 101.13381642512076,
+      "std": 102.17424070601159
+    },
+    "BMI": {
+      "min": 13.5,
+      "max": 49.5,
+      "media": 32.13550724637681,
+      "std": 5.78123122594494
+    },
+    "DiabetesPedigreeFunction": {
+      "min": -0.414,
+      "max": 1.497,
+      "media": 0.5391014492753623,
+      "std": 0.29973810093219194
+    },
+    "Age": {
+      "min": 21.0,
+      "max": 81.0,
+      "media": 51.630434782608695,
+      "std": 17.395447382606026
+    }
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "hash_sha256": {
+    "modelo.pt": "7a700e78576edfcabe2a732b4cd84bbb55f4474a2897fc9c95a6dd1ae0940b98",
+    "preprocesador.joblib": "22cc1dbd81d8ff2fb705feea12973879e69d30ea2375693a23f359a07216026e"
+  }
+}
